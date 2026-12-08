@@ -19,7 +19,7 @@ RollCall.ai replaces manual roll-call with a fast, AI-assisted attendance system
 - **QR code class enrollment** — students scan a QR code or click a link to instantly join a class
 - **Attendance review & confirmation** — teachers review AI-detected attendance before saving, avoiding false positives
 - **Real-time backend** — powered by Supabase (PostgreSQL) for auth, data storage, and row-level security
-- **Responsive, modern UI** — custom dark-themed interface built entirely with Streamlit + custom CSS
+- **Responsive, modern UI** — cohesive blue-and-cream interface built with Streamlit + custom CSS
 
 ---
 

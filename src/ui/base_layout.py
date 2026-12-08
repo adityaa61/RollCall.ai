@@ -8,14 +8,15 @@ def style_background_home():
         <style>
 
                 .stApp {
-                    background: #0F172A !important;
+                    background: #F7F3EE !important;
                 }
 
-                .stApp div[data-testid="stColumn"]{
-                    background-color:#1E293B !important;
-                    padding:2.5rem !important;
-                    border-radius: 5rem !important;
-                    }
+                .stApp div[data-testid="stVerticalBlockBorderWrapper"] {
+                    background: linear-gradient(145deg, #ECEAF6, #F5EDE9) !important;
+                    border: 1px solid #D9D5E8 !important;
+                    border-radius: 2rem !important;
+                    box-shadow: 0 12px 32px rgba(32, 43, 75, 0.08) !important;
+                }
         </style>  
 
                 """
@@ -28,7 +29,7 @@ def style_background_dashboard():
         <style>
 
                 .stApp {
-                    background: #1E293B !important;
+                    background: #F7F3EE !important;
                 }
 
         </style>  
@@ -40,7 +41,6 @@ def style_background_dashboard():
     
 
 def style_base_layout():
-# asdasd
     st.markdown("""
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap');
@@ -60,8 +60,9 @@ def style_base_layout():
             h1 {
                 font-family: 'Climate Crisis', sans-serif !important;
                 font-size: 3.5rem !important;
-                line-height:1.1 1important;
+                line-height:1.1 !important;
                 margin-bottom:0rem !important;
+                color: #202B4B !important;
             }
                 
 
@@ -70,44 +71,78 @@ def style_base_layout():
                 font-size: 2rem !important;
                 line-height:0.9 !important;
                 margin-bottom:0rem !important;
-                color: #5EEAD4 !important;
+                color: #4656A8 !important;
             }
                 
             h3, h4, p {
                 font-family: 'Outfit', sans-serif;    
-                color: #E2E8F0;
+                color: #38446A;
+            }
+
+            [data-testid="stDialog"] [role="dialog"] {
+                background: #F5F1F9 !important;
+                color: #202B4B !important;
+                border: 1px solid #D9D5E8 !important;
+            }
+
+            [data-testid="stTextInput"] input,
+            [data-testid="stSelectbox"] > div > div,
+            [data-testid="stFileUploader"] section,
+            [data-testid="stCameraInput"] section,
+            [data-testid="stAudioInput"] section {
+                background-color: #F4F1FA !important;
+                border-color: #D9D5E8 !important;
+                color: #202B4B !important;
+            }
+
+            [data-testid="stDataFrame"],
+            [data-testid="stCode"] {
+                border-radius: 1rem;
+                border: 1px solid #D9D5E8;
+                overflow: hidden;
             }
                 
 
-            button{
+            [data-testid="stButton"] > button,
+            [data-testid="stFormSubmitButton"] > button {
                 border-radius: 1.5rem !important;
-                background-color: #0D9488 !important;
-                color: white !important;
+                background-color: #4656A8 !important;
+                color: #FFFFFF !important;
                 padding: 10px 20px !important;
                 border: none !important;
                 transition: transform 0.25s ease-in-out !important;
                 }
 
-            button[kind="secondary"]{
+            [data-testid="stButton"] > button[kind="secondary"],
+            [data-testid="stFormSubmitButton"] > button[kind="secondary"] {
                 border-radius: 1.5rem !important;
-                background-color: #F59E0B !important;
-                color: white !important;
+                background-color: #F2C3B1 !important;
+                color: #472D40 !important;
                 padding: 10px 20px !important;
                 border: none !important;
                 transition: transform 0.25s ease-in-out !important;
                 }
 
-            button[kind="tertiary"]{
+            [data-testid="stButton"] > button[kind="tertiary"],
+            [data-testid="stFormSubmitButton"] > button[kind="tertiary"] {
                 border-radius: 1.5rem !important;
-                background-color: black !important;
-                color: white !important;
+                background-color: #DDDDF2 !important;
+                color: #303F80 !important;
                 padding: 10px 20px !important;
                 border: none !important;
                 transition: transform 0.25s ease-in-out !important;
                 }
 
-            button:hover{
-                transform :scale(1.05)}
+            [data-testid="stButton"] > button p,
+            [data-testid="stFormSubmitButton"] > button p {
+                color: inherit !important;
+            }
+
+            [data-testid="stButton"] > button:hover,
+            [data-testid="stFormSubmitButton"] > button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(46, 56, 108, 0.18);
+            }
         </style>  
 
                 """
