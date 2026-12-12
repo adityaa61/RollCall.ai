@@ -1,5 +1,43 @@
-from src.database.config import supabase
+from __future__ import annotations
+
+import json
+from datetime import date, datetime
+from typing import Any
+
 import bcrypt
+
+from src.database.config import supabase
+
+
+def _json_compatible(value: Any) -> Any:
+    """Convert database payloads to values supported by the JSON API.
+
+    Face and voice pipelines may return numpy arrays/scalars.  PostgREST
+    expects ordinary JSON lists/numbers, so normalize those values before
+    sending them and reject non-finite numbers early with a useful error.
+    """
+    if value is None or isinstance(value, (str, int, bool)):
+        return value
+    if isinstance(value, float):
+        return value
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    if isinstance(value, dict):
+        return {str(key): _json_compatible(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_compatible(item) for item in value]
+    if hasattr(value, "tolist"):
+        return _json_compatible(value.tolist())
+    if hasattr(value, "item"):
+        return _json_compatible(value.item())
+    return value
+
+
+def _prepare_payload(payload: Any) -> Any:
+    """Normalize and validate a payload before sending it to Supabase."""
+    normalized = _json_compatible(payload)
+    json.dumps(normalized, allow_nan=False)
+    return normalized
 
 
 
@@ -38,7 +76,11 @@ def get_all_students():
     return response.data
 
 def create_student(new_name, face_embedding=None, voice_embedding=None):
-    data = {'name': new_name, 'face_embedding':face_embedding, "voice_embedding": voice_embedding}
+    data = {'name': new_name}
+    if face_embedding is not None:
+        data['face_embedding'] = _prepare_payload(face_embedding)
+    if voice_embedding is not None:
+        data['voice_embedding'] = _prepare_payload(voice_embedding)
     response = supabase.table('students').insert(data).execute()
     return response.data
 
@@ -60,7 +102,7 @@ def get_teacher_subjects(teacher_id):
         sub['total_classes'] = unique_sessions
 
 
-        sub.pop('subject_student', None)
+        sub.pop('subject_students', None)
         sub.pop('attendance_logs', None)
 
     return subjects
@@ -89,7 +131,13 @@ def get_student_attendance(student_id):
 
 
 def create_attendance(logs):
-    response = supabase.table('attendance_logs').insert(logs).execute()
+    if not logs:
+        return []
+
+    response = supabase.table('attendance_logs').insert(
+        _prepare_payload(logs),
+        returning='minimal',
+    ).execute()
     return response.data
 
 def get_attendance_for_teacher(teacher_id):

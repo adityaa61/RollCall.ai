@@ -48,21 +48,46 @@ def get_trained_model():
     if not student_db:
         return None
     
+    embedding_size = None
+
     for student in student_db:
         embedding = student.get('face_embedding')
-        if embedding:
-            X.append(np.array(embedding))
-            y.append(student.get('student_id'))
+        student_id = student.get('student_id')
+        if embedding is None or student_id is None:
+            continue
+
+        try:
+            embedding_array = np.asarray(embedding, dtype=float)
+        except (TypeError, ValueError):
+            continue
+
+        if (
+            embedding_array.ndim != 1
+            or embedding_array.size == 0
+            or not np.isfinite(embedding_array).all()
+        ):
+            continue
+
+        if embedding_size is None:
+            embedding_size = embedding_array.size
+        elif embedding_array.size != embedding_size:
+            continue
+
+        X.append(embedding_array)
+        y.append(student_id)
 
     if len(X) ==0:
         return 0
+
+    if len(set(y)) < 2:
+        return {'clf': None, 'X': X, "y": y}
     
-    clf = SVC(kernel='linear', probability=True, class_weight='balanced')
+    clf = SVC(kernel='linear', class_weight='balanced')
 
     try:
         clf.fit(X, y)
     except ValueError:
-        pass
+        return None
 
     return {'clf': clf, 'X':X, "y":y}
 

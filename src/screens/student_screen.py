@@ -312,13 +312,15 @@ def student_screen():
                                     )
                                 )
 
-                            response_data = (
-                                create_student(
+                            try:
+                                response_data = create_student(
                                     new_name,
                                     face_embedding=face_emb,
                                     voice_embedding=voice_emb,
                                 )
-                            )
+                            except Exception as exc:
+                                st.error(f"Profile creation failed: {exc}")
+                                response_data = None
 
                             if response_data:
                                 train_classifier()
@@ -348,4 +350,3 @@ def student_screen():
                                 "Couldn't capture your facial features for registration."
                             )
 
-    
